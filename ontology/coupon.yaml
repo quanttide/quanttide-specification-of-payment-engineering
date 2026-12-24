@@ -1,6 +1,7 @@
 # 支付云核心本体之一：优惠券（抵扣规则，本身不是钱）
 # 出自 apps/qtcloud-pay/docs/api-reference/coupons.md
 slug: coupon
+domain: pay
 entity: 优惠券
 identity: {by: coupon_id, on_conflict: quarantine}
 id_prefix: MDM-PC-

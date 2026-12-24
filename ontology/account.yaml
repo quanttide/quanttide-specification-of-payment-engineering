@@ -1,6 +1,7 @@
 # 支付云核心本体之一：账户
 # 出自 app qtcloud-pay docs/api-reference/accounts.md；金额一律整数分（元只在 API 边界）
 slug: account
+domain: pay
 entity: 账户
 identity: {by: customer_id, on_conflict: quarantine}
 id_prefix: MDM-PA-

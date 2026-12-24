@@ -1,6 +1,7 @@
 # 支付云核心本体之一：术语（标准枚举与系统级规则的清单）
 # 出自 apps/qtcloud-pay/docs/api-reference 各篇 与 docs/user-guide/billing.md
 slug: term
+domain: pay
 entity: 术语
 identity: {by: name, on_conflict: quarantine}
 id_prefix: MDM-PD-

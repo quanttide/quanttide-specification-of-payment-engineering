@@ -1,6 +1,7 @@
 # 支付云核心本体之一：交易（账本流水，每笔业务动作都落在它上面）
 # 出自 apps/qtcloud-pay/docs/api-reference/accounts.md（交易流水）与 index.md（交易类型）
 slug: transaction
+domain: pay
 entity: 交易
 identity: {by: transaction_id, on_conflict: quarantine}
 id_prefix: MDM-PT-

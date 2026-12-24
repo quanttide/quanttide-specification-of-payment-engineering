@@ -48,9 +48,9 @@
 
 ## 怎么用
 
-本体写进元云后住在桶里：`ontology/{slug}.yaml`；该实体的事实住在 `golden/{slug}/{mdm_id}.json`，倒排索引 `golden/{slug}/index.json`，外部符号对齐在 `mapping/{source_sys}/{source_id}.json`。
+这九份本体的 `domain` 都是 `pay`（元云自己的三份是 `meta`）。本体按域+实体两级存放：`pay/ontology/{slug}.yaml`；该实体的事实住在 `pay/golden/{slug}/{mdm_id}.json`，倒排索引 `pay/golden/{slug}/index.json`，外部符号对齐在 `pay/mapping/{source_sys}/{source_id}.json`。
 
-写入用 `qtcloud-meta ontology update <本体.yaml>`（要身份云令牌），提交事实用 `qtcloud-meta golden create <记录.json…> --entity <slug>`。读面公开、写面要令牌，路径按实体分片。
+写入用 `qtcloud-meta ontology update <本体.yaml>`（要身份云令牌，目标由文件内的 `domain` 与 `slug` 决定），提交事实用 `qtcloud-meta golden create <记录.json…> --entity <slug> --domain pay`。读面公开、写面要令牌：`GET /domains/pay/ontology/{slug}`、`GET /domains/pay/golden/{slug}`。
 
 ## 三条口径（已定）
 

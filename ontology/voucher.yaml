@@ -1,6 +1,7 @@
 # 支付云核心本体之一：代金券（固定面值的内部预付凭证，本身就是钱）
 # 出自 apps/qtcloud-pay/docs/api-reference/vouchers.md 与 docs/specification/voucher
 slug: voucher
+domain: pay
 entity: 代金券
 identity: {by: voucher_id, on_conflict: quarantine}
 id_prefix: MDM-PV-

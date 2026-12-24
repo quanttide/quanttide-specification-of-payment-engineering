@@ -2,6 +2,7 @@
 # 出自 app qtcloud-pay 的 provider internal/product 模型（id/name/scope/amount/active）
 # 与 lite 的 catalog（上架商品的 name/summary/priceCents，事实源是契约 fixtures）
 slug: product
+domain: pay
 entity: 商品
 identity: {by: product_id, on_conflict: quarantine}
 id_prefix: MDM-PG-

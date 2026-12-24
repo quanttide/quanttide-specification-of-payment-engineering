@@ -2,6 +2,7 @@
 # 字段以契约 fixtures 为权威：packages/quanttide-pay-toolkit/tests/fixtures/order.json
 # 与 app qtcloud-pay docs/api-reference/orders.md（结算明细面）
 slug: order
+domain: pay
 entity: 订单
 identity: {by: order_id, on_conflict: quarantine}
 id_prefix: MDM-PO-

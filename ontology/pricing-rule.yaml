@@ -2,6 +2,7 @@
 # 出自 app qtcloud-pay provider internal/billing 的 BillingRule（priority/kind/condition）
 # 与 docs/user-guide/billing.md 的系统级计费规则
 slug: pricing-rule
+domain: pay
 entity: 价格规则
 identity: {by: name, on_conflict: quarantine}
 id_prefix: MDM-PR-
