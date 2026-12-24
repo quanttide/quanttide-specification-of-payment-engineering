@@ -6,7 +6,7 @@ identity: {by: name, on_conflict: quarantine}
 id_prefix: MDM-PD-
 attributes:
   name:       {type: string, required: true, unique: true}
-  kind:       {type: enum, values: [券类型, 券状态, 交易类型, 适用范围, 结算方式, 业务范围, 计费规则, 金额单位, 券状态同义], required: true}
+  kind:       {type: enum, values: [券类型, 券状态, 交易类型, 适用范围, 结算方式, 业务范围, 计费规则, 金额单位, 券状态同义, 订单状态, 支付状态, 渠道], required: true}
   value:      {type: string}
   definition: {type: string}
   source:     {type: string}

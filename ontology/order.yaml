@@ -1,5 +1,6 @@
-# 支付云核心本体之一：订单（下单即结算，带抵扣明细）
-# 出自 apps/qtcloud-pay/docs/api-reference/orders.md
+# 支付云核心本体之一：订单（交易中心）
+# 字段以契约 fixtures 为权威：packages/quanttide-pay-toolkit/tests/fixtures/order.json
+# 与 app qtcloud-pay docs/api-reference/orders.md（结算明细面）
 slug: order
 entity: 订单
 identity: {by: order_id, on_conflict: quarantine}
@@ -7,12 +8,16 @@ id_prefix: MDM-PO-
 attributes:
   order_id:     {type: string, required: true, unique: true}
   account_id:   {type: string, required: true}
-  scope:        {type: enum, values: [course, data, cloud], required: true}
-  amount_cents: {type: string, required: true, pattern: "^[0-9]+$"}
   product_id:   {type: string}
+  amount_cents: {type: string, required: true, pattern: "^[0-9]+$"}
+  currency:     {type: enum, values: [CNY], required: true}
+  status:       {type: enum, values: [created, settled], required: true}
+  payment_status: {type: enum, values: [created, paying, succeeded, refunding, refunded, failed, closed]}
+  channel:      {type: enum, values: [wechat, alipay]}
+  channel_txn_id: {type: string}
   customer_id:  {type: string}
-  status:       {type: enum, values: [settled], required: true}
   settle_detail: {type: list}
 constraints:
   - "status=settled 时 settle_detail 必填"
-  - "settle_detail 不可为空"
+  - "payment_status=succeeded 时 channel_txn_id 必填"
+  - "product_id 不可为空"

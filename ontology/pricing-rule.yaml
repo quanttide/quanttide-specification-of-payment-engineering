@@ -1,0 +1,19 @@
+# 支付云核心本体之一：价格规则（价格规则中心）
+# 出自 app qtcloud-pay provider internal/billing 的 BillingRule（priority/kind/condition）
+# 与 docs/user-guide/billing.md 的系统级计费规则
+slug: pricing-rule
+entity: 价格规则
+identity: {by: name, on_conflict: quarantine}
+id_prefix: MDM-PR-
+attributes:
+  name:         {type: string, required: true, unique: true}
+  kind:         {type: enum, values: [抵扣顺序, 多券择优, 抵现优先, 不找零, 券规则], required: true}
+  priority:     {type: string, pattern: "^[0-9]+$"}
+  applies_kind: {type: enum, values: [coupon, voucher, balance]}
+  condition:    {type: string}
+  definition:   {type: string}
+  source:       {type: string}
+constraints:
+  - "definition 不可为空"
+  - "kind=抵扣顺序 时 priority 必填"
+  - "kind=抵扣顺序 时 applies_kind 必填"

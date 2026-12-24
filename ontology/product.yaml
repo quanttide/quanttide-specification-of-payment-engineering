@@ -1,0 +1,17 @@
+# 支付云核心本体之一：商品（商品中心）
+# 出自 app qtcloud-pay 的 provider internal/product 模型（id/name/scope/amount/active）
+# 与 lite 的 catalog（上架商品的 name/summary/priceCents，事实源是契约 fixtures）
+slug: product
+entity: 商品
+identity: {by: product_id, on_conflict: quarantine}
+id_prefix: MDM-PG-
+attributes:
+  product_id:   {type: string, required: true, unique: true}
+  name:         {type: string}
+  scope:        {type: enum, values: [course, data, cloud]}
+  amount_cents: {type: string, pattern: "^[0-9]+$"}
+  active:       {type: enum, values: ["true", "false"], required: true}
+  summary:      {type: string}
+constraints:
+  - "active=true 时 amount_cents 必填"
+  - "name 不可为空"

@@ -1,0 +1,13 @@
+# 支付云核心本体之一：渠道（交易中心的支付通道）
+# 出自 app qtcloud-pay provider internal/channel（WechatPay / AlipayPay）与契约 status.json 的渠道状态映射
+slug: channel
+entity: 渠道
+identity: {by: name, on_conflict: quarantine}
+id_prefix: MDM-PX-
+attributes:
+  name:        {type: string, required: true, unique: true}
+  display_name: {type: string}
+  status:      {type: enum, values: [enabled, disabled], required: true}
+  trade_state_map: {type: string}
+constraints:
+  - "display_name 不可为空"
