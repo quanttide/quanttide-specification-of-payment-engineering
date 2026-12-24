@@ -1,0 +1,20 @@
+# 支付云核心本体之一：代金券（固定面值的内部预付凭证，本身就是钱）
+# 出自 apps/qtcloud-pay/docs/api-reference/vouchers.md 与 docs/specification/voucher
+slug: voucher
+entity: 代金券
+identity: {by: voucher_id, on_conflict: quarantine}
+id_prefix: MDM-PV-
+attributes:
+  voucher_id:  {type: string, required: true, unique: true}
+  amount_cents: {type: string, pattern: "^[1-9][0-9]*$"}
+  scope:       {type: enum, values: [all, course, data, cloud, product], required: true}
+  product_id:  {type: string}
+  status:      {type: enum, values: [issued, used, expired], required: true}
+  source:      {type: string}
+  expires_at:  {type: string, required: true, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+  order_id:    {type: string}
+  batch_no:    {type: string}
+  created_at:  {type: string, required: true, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+constraints:
+  - "scope=product 时 product_id 必填"
+  - "amount_cents 不可为空"

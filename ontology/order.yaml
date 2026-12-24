@@ -1,0 +1,18 @@
+# 支付云核心本体之一：订单（下单即结算，带抵扣明细）
+# 出自 apps/qtcloud-pay/docs/api-reference/orders.md
+slug: order
+entity: 订单
+identity: {by: order_id, on_conflict: quarantine}
+id_prefix: MDM-PO-
+attributes:
+  order_id:     {type: string, required: true, unique: true}
+  account_id:   {type: string, required: true}
+  scope:        {type: enum, values: [course, data, cloud], required: true}
+  amount_cents: {type: string, required: true, pattern: "^[0-9]+$"}
+  product_id:   {type: string}
+  customer_id:  {type: string}
+  status:       {type: enum, values: [settled], required: true}
+  settle_detail: {type: list}
+constraints:
+  - "status=settled 时 settle_detail 必填"
+  - "settle_detail 不可为空"

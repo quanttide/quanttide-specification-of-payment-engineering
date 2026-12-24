@@ -1,0 +1,19 @@
+# 支付云核心本体之一：交易（账本流水，每笔业务动作都落在它上面）
+# 出自 apps/qtcloud-pay/docs/api-reference/accounts.md（交易流水）与 index.md（交易类型）
+slug: transaction
+entity: 交易
+identity: {by: transaction_id, on_conflict: quarantine}
+id_prefix: MDM-PT-
+attributes:
+  transaction_id: {type: string, required: true, unique: true}
+  account_id:     {type: string, required: true}
+  type:           {type: enum, values: [recharge, refund, consume, issue, redeem], required: true}
+  amount_cents:   {type: string, pattern: "^[0-9]+$"}
+  balance_after_cents: {type: string, pattern: "^[0-9]+$"}
+  voucher_no:     {type: string}
+  order_id:       {type: string}
+  created_at:     {type: string, required: true, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+constraints:
+  - "type=recharge 时 voucher_no 必填"
+  - "type=refund 时 voucher_no 必填"
+  - "amount_cents 不可为空"

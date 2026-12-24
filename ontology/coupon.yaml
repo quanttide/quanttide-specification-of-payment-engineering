@@ -1,0 +1,23 @@
+# 支付云核心本体之一：优惠券（抵扣规则，本身不是钱）
+# 出自 apps/qtcloud-pay/docs/api-reference/coupons.md
+slug: coupon
+entity: 优惠券
+identity: {by: coupon_id, on_conflict: quarantine}
+id_prefix: MDM-PC-
+attributes:
+  coupon_id:   {type: string, required: true, unique: true}
+  type:        {type: enum, values: [discount, full_reduction], required: true}
+  rate:        {type: string, pattern: "^[0-9]{1,2}$"}
+  threshold_cents: {type: string, pattern: "^[0-9]+$"}
+  amount_cents:    {type: string, pattern: "^[0-9]+$"}
+  scope:       {type: enum, values: [all, course, data, cloud, product], required: true}
+  product_id:  {type: string}
+  status:      {type: enum, values: [issued, used, expired], required: true}
+  expires_at:  {type: string, required: true, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+  order_id:    {type: string}
+  created_at:  {type: string, required: true, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+constraints:
+  - "scope=product 时 product_id 必填"
+  - "type=discount 时 rate 必填"
+  - "type=full_reduction 时 threshold_cents 必填"
+  - "type=full_reduction 时 amount_cents 必填"

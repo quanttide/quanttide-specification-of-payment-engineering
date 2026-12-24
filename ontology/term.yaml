@@ -1,0 +1,15 @@
+# 支付云核心本体之一：术语（标准枚举与系统级规则的清单）
+# 出自 apps/qtcloud-pay/docs/api-reference 各篇 与 docs/user-guide/billing.md
+slug: term
+entity: 术语
+identity: {by: name, on_conflict: quarantine}
+id_prefix: MDM-PD-
+attributes:
+  name:       {type: string, required: true, unique: true}
+  kind:       {type: enum, values: [券类型, 券状态, 交易类型, 适用范围, 结算方式, 业务范围, 计费规则, 金额单位, 券状态同义], required: true}
+  value:      {type: string}
+  definition: {type: string}
+  source:     {type: string}
+constraints:
+  - "definition 不可为空"
+  - "kind=计费规则 时 value 必填"

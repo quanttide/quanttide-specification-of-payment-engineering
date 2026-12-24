@@ -1,0 +1,14 @@
+# 支付云核心本体之一：账户
+# 出自 app qtcloud-pay docs/api-reference/accounts.md；金额一律整数分（元只在 API 边界）
+slug: account
+entity: 账户
+identity: {by: customer_id, on_conflict: quarantine}
+id_prefix: MDM-PA-
+attributes:
+  customer_id: {type: string, required: true, unique: true}
+  account_id:  {type: string}
+  balance_cents: {type: string, pattern: "^-?[0-9]+$"}
+  created_at:  {type: string, required: true, pattern: "^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"}
+constraints:
+  - "account_id 不可为空"
+  - "balance_cents 不可为空"
